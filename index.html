@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deutsch 2x20 — Seu Sistema de Alemão (v6)</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deutsch 2x20" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='12' y='15' width='40' height='11' rx='3' fill='%23111827'/%3E%3Crect x='12' y='27' width='40' height='11' rx='3' fill='%23dc2626'/%3E%3Crect x='12' y='39' width='40' height='11' rx='3' fill='%23facc15'/%3E%3C/svg%3E" />
+  <title>Deutsch 2x20 — Seu Sistema de Alemão (v7)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -14,13 +20,12 @@
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --night: #0f172a;
-      --night-accent: #6366f1;
       --success: #15803d;
       --warn: #b45309;
       --danger: #b91c1c;
-      --der: #2563eb;   /* masculino - azul */
-      --die: #dc2626;   /* feminino - vermelho */
-      --das: #16a34a;   /* neutro - verde */
+      --der: #2563eb;
+      --die: #dc2626;
+      --das: #16a34a;
       --border: #e2e8f0;
       --soft-bg: #f8fafc;
       --radius: 14px;
@@ -114,10 +119,9 @@
       color: #cbd5e1;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.12s, color 0.12s;
     }
 
     .voice-btn.active {
@@ -129,11 +133,12 @@
       background: rgba(255,255,255,0.12);
       border: none;
       color: #fff;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      min-height: 32px;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.22); }
 
@@ -155,7 +160,6 @@
       color: #fff;
       cursor: pointer;
       font-size: 0.85rem;
-      opacity: 0.88;
     }
 
     main {
@@ -199,7 +203,7 @@
       margin-bottom: 16px;
     }
 
-    h2 { font-size: 1.24rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    h2 { font-size: 1.24rem; margin-bottom: 8px; }
     h3 { font-size: 1.04rem; margin-bottom: 8px; }
     p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
 
@@ -230,10 +234,10 @@
       padding: 18px;
       cursor: pointer;
       color: #fff;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      transition: transform 0.12s ease;
       box-shadow: var(--shadow);
     }
-    .session-btn:hover { transform: translateY(-2px); opacity: 0.96; }
+    .session-btn:hover { transform: translateY(-2px); }
     .session-btn.day { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
     .session-btn.night { background: linear-gradient(135deg, #1e293b, #4f46e5); }
     .session-btn .tag {
@@ -253,16 +257,16 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 13px;
+      padding: 13px;
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow);
       color: var(--text);
-      transition: border-color 0.12s, transform 0.12s;
+      min-height: 68px;
     }
-    .mini-card-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .mini-card-btn strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
-    .mini-card-btn span { font-size: 0.77rem; color: var(--muted); }
+    .mini-card-btn:hover { border-color: var(--primary); }
+    .mini-card-btn strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .mini-card-btn span { font-size: 0.78rem; color: var(--muted); }
 
     .btn {
       display: inline-flex;
@@ -275,51 +279,22 @@
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.12s ease;
+      min-height: 40px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--soft-bg); }
-    .btn-danger-outline { background: var(--card); border-color: #fecaca; color: var(--danger); }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; min-height: 36px; }
     .btn-full { width: 100%; }
-
-    .btn-rate {
-      flex: 1;
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: none;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.84rem;
-    }
-    .rate-again { background: var(--danger); }
-    .rate-hard { background: var(--warn); }
-    .rate-good { background: var(--primary); }
-    .rate-easy { background: var(--success); }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
-      margin-top: 10px;
-      color: var(--muted);
-    }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
-    .dot-der { background: var(--der); }
-    .dot-die { background: var(--die); }
-    .dot-das { background: var(--das); }
 
     .g-der { color: var(--der); font-weight: 700; }
     .g-die { color: var(--die); font-weight: 700; }
     .g-das { color: var(--das); font-weight: 700; }
 
-    .week-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .week-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
     .week-tab {
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -337,39 +312,16 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       cursor: pointer;
-      transition: border-color 0.12s;
       background: var(--card);
     }
     .unit-item.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.08); }
     .unit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .unit-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
     .progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 999px; margin-top: 8px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--success); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-fill { height: 100%; background: var(--success); border-radius: 999px; }
 
     .view { display: none; }
     .view.active { display: block; }
-
-    .step-nav { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
-    .step-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--border);
-      color: var(--muted);
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .step-pill.active { background: var(--primary); color: #fff; }
-
-    .pattern-box {
-      background: rgba(59, 130, 246, 0.1);
-      border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.94rem;
-    }
 
     .sentence-card {
       border: 1px solid var(--border);
@@ -378,98 +330,35 @@
       margin-bottom: 12px;
       background: var(--card);
     }
-    .de-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
-    .pt-text { font-size: 0.94rem; color: var(--muted); margin-bottom: 8px; }
+    .de-text { font-size: 1.18rem; font-weight: 700; margin-bottom: 4px; }
+    .pt-text { font-size: 0.94rem; color: var(--muted); margin-bottom: 6px; }
     .tip-text {
       font-size: 0.82rem;
       color: var(--muted);
       background: var(--soft-bg);
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       margin-bottom: 10px;
     }
     .audio-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .srs-prompt { text-align: center; padding: 14px 6px; }
-    .srs-prompt .pt-big { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
-    .srs-answer { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
-    .rate-row { display: flex; gap: 8px; margin-top: 12px; }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+    .article-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .article-btn {
+      padding: 12px;
       border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      margin-bottom: 8px;
-      background: var(--card);
-      color: var(--text);
-    }
-    input[type="text"]:focus, textarea:focus, select:focus {
-      outline: 2px solid #93c5fd;
-      border-color: var(--primary);
-    }
-
-    /* Teclado rápido alemão */
-    .umlaut-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      justify-content: flex-start;
-      align-items: center;
-    }
-    .umlaut-label { font-size: 0.76rem; color: var(--muted); margin-right: 4px; }
-    .umlaut-btn {
-      min-width: 34px;
-      padding: 4px 8px;
-      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
       color: var(--text);
-      font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
     }
-    .umlaut-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    /* Diff / Correção inteligente */
-    .diff-box {
-      text-align: left;
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-    }
-    .diff-ok { color: #16a34a; font-weight: 700; }
-    .diff-warn { color: #d97706; font-weight: 700; }
-    .diff-err { color: #dc2626; font-weight: 700; text-decoration: underline; }
-
-    .word-bank, .word-target {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    .word-target { background: var(--soft-bg); border: 2px dashed var(--border); }
-    .word-bank { background: var(--card); border: 1px solid var(--border); }
-    .word-chip {
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: rgba(59, 130, 246, 0.12);
-      color: var(--primary);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
-    .word-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .article-btn:hover { border-color: var(--primary); }
 
     .feedback {
       padding: 10px 12px;
@@ -482,78 +371,6 @@
     .feedback.err { display: block; background: rgba(220, 38, 38, 0.12); color: #b91c1c; border: 1px solid rgba(220, 38, 38, 0.3); }
     body.dark .feedback.ok { color: #86efac; }
     body.dark .feedback.err { color: #fca5a5; }
-
-    .rec-status { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-    .score-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-left: 6px;
-    }
-    .score-high { background: rgba(22, 163, 74, 0.16); color: #15803d; }
-    .score-mid { background: rgba(217, 119, 6, 0.16); color: #b45309; }
-    .score-low { background: rgba(220, 38, 38, 0.16); color: #b91c1c; }
-
-    .note-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      background: var(--soft-bg);
-      font-size: 0.9rem;
-    }
-    .note-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .shadow-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .shadow-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .shadow-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .ref-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-    }
-    .ref-table th, .ref-table td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-    .ref-table th {
-      background: var(--soft-bg);
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--border);
-      color: var(--text);
-      font-weight: 600;
-      margin-left: 6px;
-    }
 
     .footer-actions {
       text-align: center;
@@ -569,11 +386,9 @@
       cursor: pointer;
       margin: 4px 8px;
     }
-    .footer-actions button:hover { color: var(--primary); }
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-inner">
       <div class="brand" onclick="goHome()">
@@ -595,7 +410,6 @@
   </header>
 
   <main>
-    <!-- TELA INICIAL -->
     <section id="viewHome" class="view active">
       <div class="stats-row">
         <div class="stat-card">
@@ -613,728 +427,171 @@
       </div>
 
       <div class="session-grid">
-        <button class="session-btn day" onclick="startDaySession(20)">
-          <span class="tag">Dia • 20 min</span>
-          <div class="title">Descoberta & Som</div>
-          <div class="desc">Aquecimento sonoro, micro-padrão e shadowing com reconhecimento de voz.</div>
+        <button class="session-btn day" onclick="openTrack('A0-A1+')">
+          <span class="tag">Trilha • A0–A1+</span>
+          <div class="title">Unidades & Diálogos</div>
+          <div class="desc">Semanas de estudo, microdiálogos situacionais e áudio em alemão.</div>
         </button>
 
-        <button class="session-btn night" onclick="startNightSession(20, 'normal')">
-          <span class="tag">Noite • 20 min</span>
-          <div class="title">Consolidação & Produção</div>
-          <div class="desc">SRS com correção inteligente, montagem de frases e diário de escrita.</div>
+        <button class="session-btn night" onclick="openArticlesDrill()">
+          <span class="tag">Treino Rápido • Gênero</span>
+          <div class="title">der / die / das</div>
+          <div class="desc">Prática rápida de artigos com contexto de frase e feedback imediato.</div>
         </button>
       </div>
 
       <div class="quick-grid">
-        <button class="mini-card-btn" onclick="startNightSession(10, 'normal')">
-          <strong>⚡ Modo Rápido (10m)</strong>
-          <span>Revisão curta diária.</span>
+        <button class="mini-card-btn" onclick="openTrack('A0-A1+')">
+          <strong>🗣️ Diálogos A1+</strong>
+          <span>Cotidiano e conversas.</span>
         </button>
-        <button class="mini-card-btn" onclick="startNightSession(10, 'articles')">
+        <button class="mini-card-btn" onclick="openArticlesDrill()">
           <strong>🎯 Só Artigos</strong>
           <span>der / die / das.</span>
         </button>
-        <button class="mini-card-btn" onclick="startNightSession(10, 'blitz')">
-          <strong>🔥 Desafio Relâmpago</strong>
-          <span>Frases embaralhadas.</span>
+        <button class="mini-card-btn" onclick="exportProgressJSON()">
+          <strong>💾 Exportar JSON</strong>
+          <span>Salvar backup local.</span>
         </button>
-        <button class="mini-card-btn" onclick="startDictationSession()">
-          <strong>🎧 Ouça & Escreva</strong>
-          <span>Ditado auditivo puro.</span>
+        <button class="mini-card-btn" onclick="document.getElementById('importFileInput').click()">
+          <strong>📂 Importar JSON</strong>
+          <span>Restaurar progresso.</span>
         </button>
       </div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h3 style="margin-bottom:2px;">Minhas Frases, Diário & Guia Rápido</h3>
-            <p class="sub" style="margin-bottom:0;" id="customSummary">Adicione frases próprias ou consulte tabelas gramaticais.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="openCustomView()">+ Minhas Frases</button>
-            <button class="btn btn-outline btn-sm" onclick="openNotesView()">📒 Diário</button>
-            <button class="btn btn-outline btn-sm" onclick="openRefView()">📘 Guia Rápido</button>
-          </div>
-        </div>
-      </div>
+      <input type="file" id="importFileInput" accept="application/json" style="display:none;" onchange="importProgressJSON(event)" />
 
       <div class="card">
-        <h3>Plano de Estudo (Semanas 1 a 4 — A0 → A1+)</h3>
-        <p class="sub">Escolha a semana e a unidade que você quer praticar hoje.</p>
+        <h2>Trilha de Unidades e Diálogos Situacionais</h2>
+        <p class="sub">Escolha uma semana para praticar frases e microdiálogos prontos para falar.</p>
         <div class="week-tabs" id="weekTabs"></div>
         <div class="unit-list" id="unitList"></div>
-        <div class="legend">
-          <span><i class="dot dot-der"></i>der (masculino)</span>
-          <span><i class="dot dot-die"></i>die (feminino)</span>
-          <span><i class="dot dot-das"></i>das (neutro)</span>
+      </div>
+    </section>
+
+    <section id="viewUnit" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="goHome()">← Início</button>
+          <span class="unit-meta" id="unitBadge"></span>
         </div>
+        <h2 id="unitTitle"></h2>
+        <p class="sub" id="unitSubtitle"></p>
+        <div id="unitSentences"></div>
       </div>
     </section>
 
-    <!-- SESSÃO DIA -->
-    <section id="viewDay" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;" id="dayUnitLabel"></span>
-      </div>
-
-      <div class="step-nav">
-        <span class="step-pill" id="dayPill1" onclick="setDayStep(1)">1. Som & Escuta</span>
-        <span class="step-pill" id="dayPill2" onclick="setDayStep(2)">2. Micro-Padrão</span>
-        <span class="step-pill" id="dayPill3" onclick="setDayStep(3)">3. Shadowing (Voz)</span>
-      </div>
-
-      <div class="card" id="dayContent"></div>
-    </section>
-
-    <!-- SESSÃO NOITE -->
-    <section id="viewNight" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;" id="nightModeLabel">Revisão Espaçada (SRS)</span>
-      </div>
-
-      <div class="step-nav">
-        <span class="step-pill" id="nightPill1" onclick="setNightStep(1)">1. Revisão SRS</span>
-        <span class="step-pill" id="nightPill2" onclick="setNightStep(2)">2. Montar Frases & Escrita</span>
-      </div>
-
-      <div class="card" id="nightContent"></div>
-    </section>
-
-    <!-- MODO OUÇA E ESCREVA (Ditado Auditivo Puro) -->
-    <section id="viewDictation" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Ditado Auditivo (Compreensão Pura)</span>
-      </div>
-      <div class="card" id="dictationContent"></div>
-    </section>
-
-    <!-- MINHAS FRASES -->
-    <section id="viewCustom" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Personalização</span>
-      </div>
-
+    <section id="viewArticles" class="view">
       <div class="card">
-        <h2>Adicionar frase própria</h2>
-        <p class="sub">Suas frases entram automaticamente no SRS, no Desafio Relâmpago, no Ditado e no treino de montagem.</p>
-        <input type="text" id="custPt" placeholder="Frase em português (ex.: O trem está atrasado.)" />
-        <input type="text" id="custDe" placeholder="Frase em alemão (ex.: Der Zug hat Verspätung.)" />
-        <div class="umlaut-bar">
-          <span class="umlaut-label">Inserir:</span>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'ä')">ä</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'ö')">ö</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'ü')">ü</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'ß')">ß</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'Ä')">Ä</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'Ö')">Ö</button>
-          <button type="button" class="umlaut-btn" onclick="insertChar('custDe', 'Ü')">Ü</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="goHome()">← Início</button>
+          <span class="unit-meta" id="articleScoreLabel">Acertos: 0</span>
         </div>
-        <input type="text" id="custTip" placeholder="Dica de pronúncia ou nota (opcional)" />
-        <select id="custGender">
-          <option value="">Sem foco em artigo específico</option>
-          <option value="der">Foco em artigo: der (masculino)</option>
-          <option value="die">Foco em artigo: die (feminino)</option>
-          <option value="das">Foco em artigo: das (neutro)</option>
-        </select>
-        <button class="btn btn-primary btn-full" onclick="addCustomSentence()">+ Salvar frase no sistema</button>
-      </div>
-
-      <div class="card">
-        <h3>Frases criadas por você</h3>
-        <div id="customList"></div>
-      </div>
-    </section>
-
-    <!-- DIÁRIO DE ESCRITA -->
-    <section id="viewNotes" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Diário de Escrita</span>
-      </div>
-
-      <div class="card">
-        <h2>Suas anotações em alemão</h2>
-        <p class="sub">Histórico de frases escritas nas sessões da noite. Ouça para revisar sua própria produção.</p>
-        <div id="notesList"></div>
-      </div>
-    </section>
-
-    <!-- GUIA DE REFERÊNCIA RÁPIDA -->
-    <section id="viewRef" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="goHome()">← Voltar</button>
-        <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Guia Rápido (A0 → A1)</span>
-      </div>
-
-      <div class="card">
-        <h2>Pronomes & Verbos Essenciais</h2>
-        <p class="sub">Tabela de consulta rápida para revisar <strong>sein</strong> (ser/estar) e <strong>haben</strong> (ter).</p>
-        <table class="ref-table">
-          <thead>
-            <tr>
-              <th>Pronome</th>
-              <th>sein (ser/estar)</th>
-              <th>haben (ter)</th>
-              <th>Exemplo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>ich</strong> (eu)</td><td>bin</td><td>habe</td><td>Ich bin müde.</td></tr>
-            <tr><td><strong>du</strong> (você, inf.)</td><td>bist</td><td>hast</td><td>Du hast Zeit.</td></tr>
-            <tr><td><strong>er / sie / es</strong> (ele/ela)</td><td>ist</td><td>hat</td><td>Es ist kalt.</td></tr>
-            <tr><td><strong>wir</strong> (nós)</td><td>sind</td><td>haben</td><td>Wir sind hier.</td></tr>
-            <tr><td><strong>ihr</strong> (vocês)</td><td>seid</td><td>habt</td><td>Ihr habt Recht.</td></tr>
-            <tr><td><strong>sie / Sie</strong> (eles/Sr.)</td><td>sind</td><td>haben</td><td>Sie sind nett.</td></tr>
-          </tbody>
-        </table>
-
-        <h3>5 Padrões de Som do Alemão</h3>
-        <table class="ref-table">
-          <thead>
-            <tr>
-              <th>Letras</th>
-              <th>Som aproximado</th>
-              <th>Exemplo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>ei</strong></td><td>“ai”</td><td>h<strong>ei</strong>ße, z<strong>ei</strong>t</td></tr>
-            <tr><td><strong>ie</strong></td><td>“i” longo</td><td>w<strong>ie</strong>, d<strong>ie</strong></td></tr>
-            <tr><td><strong>eu / äu</strong></td><td>“ói”</td><td>n<strong>eu</strong>, H<strong>äu</strong>ser</td></tr>
-            <tr><td><strong>w / v</strong></td><td>w = “v” • v = “f”</td><td><strong>W</strong>asser / <strong>v</strong>erstehen</td></tr>
-            <tr><td><strong>st / sp</strong> (início)</td><td>“cht” / “chp”</td><td><strong>St</strong>adt / <strong>sp</strong>ät</td></tr>
-          </tbody>
-        </table>
-
-        <h3>Artigos por Gênero</h3>
-        <div class="legend" style="margin-top:4px; font-size:0.9rem;">
-          <span><i class="dot dot-der"></i><strong class="g-der">der</strong> — masculino (ex.: der Kaffee, der Zug)</span>
-          <span><i class="dot dot-die"></i><strong class="g-die">die</strong> — feminino (ex.: die Lampe, die Uhr)</span>
-          <span><i class="dot dot-das"></i><strong class="g-das">das</strong> — neutro (ex.: das Wasser, das Buch)</span>
+        <h2>Treino Rápido: der / die / das</h2>
+        <p class="sub">Escolha o artigo correspondente ao substantivo no contexto da frase.</p>
+        <div class="sentence-card">
+          <div class="de-text" id="articleSentenceDe"></div>
+          <div class="pt-text" id="articleSentencePt"></div>
+          <div class="tip-text" id="articleTip"></div>
+          <div class="article-choices">
+            <button type="button" class="article-btn g-der" onclick="answerArticle('der')">der</button>
+            <button type="button" class="article-btn g-die" onclick="answerArticle('die')">die</button>
+            <button type="button" class="article-btn g-das" onclick="answerArticle('das')">das</button>
+          </div>
+          <div class="feedback" id="articleFeedback"></div>
         </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="nextArticleQuestion()">Próxima palavra →</button>
       </div>
     </section>
 
     <div class="footer-actions">
-      <span>Seus dados ficam salvos automaticamente neste navegador.</span><br />
-      <button onclick="exportProgress()">Exportar progresso (JSON)</button>
-      <button onclick="document.getElementById('importFileInput').click()">Importar progresso (JSON)</button>
-      <button onclick="resetProgress()">Zerar progresso</button>
-      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importProgress(event)" />
+      <span>Dica no celular: abra no Chrome e toque em <strong>Adicionar à tela inicial</strong> para usar como app.</span>
+      <br />
+      <button type="button" onclick="resetLocalProgress()">Limpar progresso local</button>
     </div>
   </main>
 
   <script>
-    // =========================================================================
-    // 1. BANCO DE CONTEÚDO (Semanas 1 a 4 — Nível A0 → A1+)
-    // =========================================================================
-    const DEFAULT_UNITS = [
-      // SEMANA 1
+    // Preserva nomes de chaves legíveis para compatibilidade com backups
+    const STORAGE_KEYS = {
+      progress: "deutsch2x20_progress_v6",
+      theme: "deutsch2x20_theme_v6",
+      voice: "deutsch2x20_voice_v6"
+    };
+
+    const UNITS = [
       {
-        id: "u1",
-        week: 1,
-        title: "Dias 1–2: Sons & Apresentação",
-        level: "A0",
-        pattern: "Em alemão, <strong>ei</strong> tem som de <em>ai</em> (heiße), <strong>ie</strong> tem som de <em>i longo</em> (wie) e todo substantivo começa com <strong>letra maiúscula</strong>.",
+        id: "w1-u1",
+        week: "Semana 1 (A0)",
+        title: "Apresentações & Cortesias",
+        subtitle: "Base essencial para cumprimentar e se apresentar.",
         sentences: [
-          { id: "s1", pt: "Olá, bom dia!", de: "Hallo, guten Morgen!", html: "Hallo, guten <strong>Morgen</strong>!", tip: "Pronúncia: Hálô, gúten Mórguen.", words: ["Hallo,", "guten", "Morgen!"], hasArticle: false },
-          { id: "s2", pt: "Meu nome é...", de: "Ich heiße ...", html: "Ich <strong>heiße</strong> ...", tip: "O 'ß' tem som de 'ss'. 'ei' = 'ai'.", words: ["Ich", "heiße", "..."], hasArticle: false },
-          { id: "s3", pt: "Eu venho do Brasil.", de: "Ich komme aus Brasilien.", html: "Ich <strong>komme</strong> aus Brasilien.", tip: "Verbo 'komme' na 2ª posição.", words: ["Ich", "komme", "aus", "Brasilien."], hasArticle: false },
-          { id: "s4", pt: "Como você está?", de: "Wie geht es dir?", html: "Wie <strong>geht</strong> es dir?", tip: "Informal. 'Wie' = 'Vi'.", words: ["Wie", "geht", "es", "dir?"], hasArticle: false },
-          { id: "s5", pt: "Tchau, até logo!", de: "Tschüss, bis bald!", html: "Tschüss, bis bald!", tip: "'Tsch' = 'tch'; 'ü' = boca de u falando i.", words: ["Tschüss,", "bis", "bald!"], hasArticle: false }
+          { id: "s1", de: "Hallo, ich heiße Lucas.", pt: "Olá, eu me chamo Lucas.", tip: "heiße soa parecido com 'rái-sse'." },
+          { id: "s2", de: "Wie geht es Ihnen?", pt: "Como vai o senhor / a senhora? (formal)", tip: "Ih-nen é a forma respeitosa." },
+          { id: "s3", de: "Mir geht es gut, danke.", pt: "Estou bem, obrigado(a).", tip: "Resposta padrão para 'Wie geht es dir/Ihnen?'." }
         ]
       },
       {
-        id: "u2",
-        week: 1,
-        title: "Dias 3–4: Verbos sein, haben & negação",
-        level: "A0",
-        pattern: "<strong>sein</strong> (ser/estar: ich bin) e <strong>haben</strong> (ter: ich habe) ocupam a 2ª posição na frase. Para negar um verbo, use <strong>nicht</strong> depois dele.",
+        id: "w2-u1",
+        week: "Semana 2 (A1)",
+        title: "Compras & Padaria / Café",
+        subtitle: "Diálogos curtos para pedir itens e pagar.",
         sentences: [
-          { id: "s6", pt: "Eu estou cansado.", de: "Ich bin müde.", html: "Ich <strong>bin</strong> müde.", tip: "Pronúncia: Ích bin mûde.", words: ["Ich", "bin", "müde."], hasArticle: false },
-          { id: "s7", pt: "Eu tenho tempo.", de: "Ich habe Zeit.", html: "Ich <strong>habe</strong> <span class='g-die'>Zeit</span>.", tip: "'Z' tem som de 'ts'. 'die Zeit' (feminino).", words: ["Ich", "habe", "Zeit."], hasArticle: true },
-          { id: "s8", pt: "Isso é bom.", de: "Das ist gut.", html: "Das <strong>ist</strong> gut.", tip: "Use 'das' para apontar algo de forma geral.", words: ["Das", "ist", "gut."], hasArticle: false },
-          { id: "s9", pt: "Eu não entendo.", de: "Ich verstehe nicht.", html: "Ich <strong>verstehe</strong> nicht.", tip: "'v' tem som de 'f'; 'st' no início = 'cht'.", words: ["Ich", "verstehe", "nicht."], hasArticle: false },
-          { id: "s10", pt: "Eu não tenho dinheiro.", de: "Ich habe kein Geld.", html: "Ich <strong>habe</strong> kein <span class='g-das'>Geld</span>.", tip: "Com substantivos, usa-se 'kein' em vez de 'nicht'.", words: ["Ich", "habe", "kein", "Geld."], hasArticle: true }
+          { id: "s4", de: "Ich möchte einen Kaffee, bitte.", pt: "Eu gostaria de um café, por favor.", tip: "einen Kaffee: acusativo masculino." },
+          { id: "s5", de: "Was kostet das zusammen?", pt: "Quanto custa isso tudo junto?", tip: "Útil no caixa de cafés e lojas." },
+          { id: "s6", de: "Kann ich mit Karte zahlen?", pt: "Posso pagar com cartão?", tip: "Karte é feminino (die Karte)." }
         ]
       },
       {
-        id: "u3",
-        week: 1,
-        title: "Dias 5–7: Artigos der / die / das",
-        level: "A0",
-        pattern: "Sempre aprenda o substantivo junto com seu artigo: <span class='g-der'>der</span> (masculino), <span class='g-die'>die</span> (feminino) e <span class='g-das'>das</span> (neutro).",
+        id: "w3-u1",
+        week: "Semana 3 (A1+)",
+        title: "Transporte, Horários & Compromissos",
+        subtitle: "Situações práticas de deslocamento e rotina.",
         sentences: [
-          { id: "s11", pt: "O café está quente.", de: "Der Kaffee ist heiß.", html: "<span class='g-der'>Der Kaffee</span> <strong>ist</strong> heiß.", tip: "Masculino (der). 'ß' = ss.", words: ["Der", "Kaffee", "ist", "heiß."], hasArticle: true },
-          { id: "s12", pt: "A água está fria.", de: "Das Wasser ist kalt.", html: "<span class='g-das'>Das Wasser</span> <strong>ist</strong> kalt.", tip: "Neutro (das). 'W' tem som de 'V'.", words: ["Das", "Wasser", "ist", "kalt."], hasArticle: true },
-          { id: "s13", pt: "A lâmpada é nova.", de: "Die Lampe ist neu.", html: "<span class='g-die'>Die Lampe</span> <strong>ist</strong> neu.", tip: "Feminino (die). 'eu' = 'ói'.", words: ["Die", "Lampe", "ist", "neu."], hasArticle: true },
-          { id: "s14", pt: "Isso é um livro.", de: "Das ist ein Buch.", html: "Das <strong>ist</strong> <span class='g-das'>ein Buch</span>.", tip: "Neutro (das Buch). 'ch' gutural suave.", words: ["Das", "ist", "ein", "Buch."], hasArticle: true },
-          { id: "s15", pt: "Onde está a estação de trem?", de: "Wo ist der Bahnhof?", html: "Wo <strong>ist</strong> <span class='g-der'>der Bahnhof</span>?", tip: "Masculino (der). 'Wo' = 'Vô'.", words: ["Wo", "ist", "der", "Bahnhof?"], hasArticle: true }
-        ]
-      },
-      // SEMANA 2
-      {
-        id: "u4",
-        week: 2,
-        title: "Dias 8–10: Números, horas & datas",
-        level: "A0→A1",
-        pattern: "Para perguntar as horas, diga <strong>Wie spät ist es?</strong>. Em alemão, a hora vem com <strong>Uhr</strong> (Es ist acht Uhr).",
-        sentences: [
-          { id: "s16", pt: "Que horas são?", de: "Wie spät ist es?", html: "Wie spät <strong>ist</strong> es?", tip: "'sp' no início tem som de 'chp'.", words: ["Wie", "spät", "ist", "es?"], hasArticle: false },
-          { id: "s17", pt: "São oito horas.", de: "Es ist acht Uhr.", html: "Es <strong>ist</strong> acht <span class='g-die'>Uhr</span>.", tip: "'die Uhr' = relógio/hora. 'ch' suave.", words: ["Es", "ist", "acht", "Uhr."], hasArticle: true },
-          { id: "s18", pt: "Hoje é segunda-feira.", de: "Heute ist Montag.", html: "Heute <strong>ist</strong> <span class='g-der'>Montag</span>.", tip: "Dias da semana são masculinos (der Montag).", words: ["Heute", "ist", "Montag."], hasArticle: true },
-          { id: "s19", pt: "Eu tenho trinta anos.", de: "Ich bin dreißig Jahre alt.", html: "Ich <strong>bin</strong> dreißig Jahre alt.", tip: "Para idade usa-se 'sein' (ich bin), não 'haben'.", words: ["Ich", "bin", "dreißig", "Jahre", "alt."], hasArticle: false },
-          { id: "s20", pt: "A conta custa doze euros.", de: "Die Rechnung kostet zwölf Euro.", html: "<span class='g-die'>Die Rechnung</span> <strong>kostet</strong> zwölf Euro.", tip: "Feminino (die Rechnung). 'ö' = boca de o falando e.", words: ["Die", "Rechnung", "kostet", "zwölf", "Euro."], hasArticle: true }
-        ]
-      },
-      {
-        id: "u5",
-        week: 2,
-        title: "Dias 11–14: Comida, bebida & café",
-        level: "A0→A1",
-        pattern: "Para pedir educadamente em restaurantes ou cafés, use <strong>Ich möchte ...</strong> (Eu gostaria de...) seguido de <strong>bitte</strong> (por favor).",
-        sentences: [
-          { id: "s21", pt: "Eu gostaria de um café, por favor.", de: "Ich möchte einen Kaffee, bitte.", html: "Ich <strong>möchte</strong> <span class='g-der'>einen Kaffee</span>, bitte.", tip: "'der Kaffee' muda para 'einen' no acusativo.", words: ["Ich", "möchte", "einen", "Kaffee,", "bitte."], hasArticle: true },
-          { id: "s22", pt: "Uma água sem gás, por favor.", de: "Ein Wasser ohne Gas, bitte.", html: "<span class='g-das'>Ein Wasser</span> ohne Gas, bitte.", tip: "'ohne' = sem. 'mit' = com.", words: ["Ein", "Wasser", "ohne", "Gas,", "bitte."], hasArticle: true },
-          { id: "s23", pt: "A sopa está muito gostosa.", de: "Die Suppe ist sehr lecker.", html: "<span class='g-die'>Die Suppe</span> <strong>ist</strong> sehr lecker.", tip: "Feminino (die Suppe). 'S' inicial = som de Z.", words: ["Die", "Suppe", "ist", "sehr", "lecker."], hasArticle: true },
-          { id: "s24", pt: "Eu não como carne.", de: "Ich esse kein Fleisch.", html: "Ich <strong>esse</strong> kein <span class='g-das'>Fleisch</span>.", tip: "'das Fleisch' (neutro). 'sch' = som de CH.", words: ["Ich", "esse", "kein", "Fleisch."], hasArticle: true },
-          { id: "s25", pt: "A conta, por favor!", de: "Die Rechnung, bitte!", html: "<span class='g-die'>Die Rechnung</span>, bitte!", tip: "Frase essencial para fechar o pedido.", words: ["Die", "Rechnung,", "bitte!"], hasArticle: true }
-        ]
-      },
-      // SEMANA 3
-      {
-        id: "u6",
-        week: 3,
-        title: "Dias 15–17: Rotina & verbos separáveis",
-        level: "A1",
-        pattern: "Em verbos separáveis como <strong>aufstehen</strong> (acordar/levantar) e <strong>anfangen</strong> (começar), o prefixo vai para o <strong>fim da frase</strong>.",
-        sentences: [
-          { id: "s26", pt: "Eu acordo às sete horas.", de: "Ich stehe um sieben Uhr auf.", html: "Ich <strong>stehe</strong> um sieben Uhr <strong>auf</strong>.", tip: "aufstehen → 'stehe ... auf'.", words: ["Ich", "stehe", "um", "sieben", "Uhr", "auf."], hasArticle: false },
-          { id: "s27", pt: "O curso começa agora.", de: "Der Kurs fängt jetzt an.", html: "<span class='g-der'>Der Kurs</span> <strong>fängt</strong> jetzt <strong>an</strong>.", tip: "anfangen → 'fängt ... an'. Masculino (der Kurs).", words: ["Der", "Kurs", "fängt", "jetzt", "an."], hasArticle: true },
-          { id: "s28", pt: "Eu trabalho de casa.", de: "Ich arbeite von zu Hause.", html: "Ich <strong>arbeite</strong> von zu Hause.", tip: "Literalmente 'de em casa'.", words: ["Ich", "arbeite", "von", "zu", "Hause."], hasArticle: false },
-          { id: "s29", pt: "À noite eu leio um livro.", de: "Am Abend lese ich ein Buch.", html: "Am Abend <strong>lese</strong> ich <span class='g-das'>ein Buch</span>.", tip: "Quando começa com tempo ('Am Abend'), o verbo continua na 2ª posição.", words: ["Am", "Abend", "lese", "ich", "ein", "Buch."], hasArticle: true },
-          { id: "s30", pt: "Eu ligo para você amanhã.", de: "Ich rufe dich morgen an.", html: "Ich <strong>rufe</strong> dich morgen <strong>an</strong>.", tip: "anrufen → 'rufe ... an'.", words: ["Ich", "rufe", "dich", "morgen", "an."], hasArticle: false }
-        ]
-      },
-      {
-        id: "u7",
-        week: 3,
-        title: "Dias 18–21: Perguntas com W-Fragen",
-        level: "A1",
-        pattern: "Nas perguntas abertas, a palavra com <strong>W</strong> vem na 1ª posição (Wer=quem, Was=o quê, Wo=onde, Wann=quando, Warum=por quê) e o verbo na 2ª.",
-        sentences: [
-          { id: "s31", pt: "Onde você mora?", de: "Wo wohnst du?", html: "Wo <strong>wohnst</strong> du?", tip: "'Wo' = onde. O verbo vem logo depois.", words: ["Wo", "wohnst", "du?"], hasArticle: false },
-          { id: "s32", pt: "O que você faz hoje?", de: "Was machst du heute?", html: "Was <strong>machst</strong> du heute?", tip: "'Was' = o quê.", words: ["Was", "machst", "du", "heute?"], hasArticle: false },
-          { id: "s33", pt: "Quando sai o ônibus?", de: "Wann fährt der Bus ab?", html: "Wann <strong>fährt</strong> <span class='g-der'>der Bus</span> <strong>ab</strong>?", tip: "Verbo separável abfahren + masculino (der Bus).", words: ["Wann", "fährt", "der", "Bus", "ab?"], hasArticle: true },
-          { id: "s34", pt: "Por que você aprende alemão?", de: "Warum lernst du Deutsch?", html: "Warum <strong>lernst</strong> du Deutsch?", tip: "'Warum' = por quê (pergunta).", words: ["Warum", "lernst", "du", "Deutsch?"], hasArticle: false },
-          { id: "s35", pt: "Quem é o professor?", de: "Wer ist der Lehrer?", html: "Wer <strong>ist</strong> <span class='g-der'>der Lehrer</span>?", tip: "'Wer' = quem. Masculino (der Lehrer).", words: ["Wer", "ist", "der", "Lehrer?"], hasArticle: true }
-        ]
-      },
-      // SEMANA 4 (NOVA!)
-      {
-        id: "u8",
-        week: 4,
-        title: "Dias 22–25: Supermercado & Compras",
-        level: "A1+",
-        pattern: "Para perguntar preço, use <strong>Was kostet ...?</strong> (singular) ou <strong>Wie viel kostet das?</strong>. Para dizer que precisa de algo: <strong>Ich brauche ...</strong>.",
-        sentences: [
-          { id: "s36", pt: "Quanto custa isso?", de: "Wie viel kostet das?", html: "Wie viel <strong>kostet</strong> das?", tip: "Frase curinga em qualquer loja.", words: ["Wie", "viel", "kostet", "das?"], hasArticle: false },
-          { id: "s37", pt: "Eu preciso de pão e leite.", de: "Ich brauche Brot und Milch.", html: "Ich <strong>brauche</strong> <span class='g-das'>Brot</span> und <span class='g-die'>Milch</span>.", tip: "'das Brot' (neutro) e 'die Milch' (feminino).", words: ["Ich", "brauche", "Brot", "und", "Milch."], hasArticle: true },
-          { id: "s38", pt: "Onde fica o supermercado?", de: "Wo ist der Supermarkt?", html: "Wo <strong>ist</strong> <span class='g-der'>der Supermarkt</span>?", tip: "Masculino (der Supermarkt).", words: ["Wo", "ist", "der", "Supermarkt?"], hasArticle: true },
-          { id: "s39", pt: "Posso pagar com cartão?", de: "Kann ich mit Karte zahlen?", html: "<strong>Kann</strong> ich mit <span class='g-die'>Karte</span> zahlen?", tip: "Verbo modal 'kann' na 1ª posição em perguntas sim/não.", words: ["Kann", "ich", "mit", "Karte", "zahlen?"], hasArticle: true },
-          { id: "s40", pt: "A maçã está muito barata.", de: "Der Apfel ist sehr billig.", html: "<span class='g-der'>Der Apfel</span> <strong>ist</strong> sehr billig.", tip: "Masculino (der Apfel). 'billig' = barato.", words: ["Der", "Apfel", "ist", "sehr", "billig."], hasArticle: true }
-        ]
-      },
-      {
-        id: "u9",
-        week: 4,
-        title: "Dias 26–28: Direções, Encontros & Tempo",
-        level: "A1+",
-        pattern: "Use <strong>links</strong> (esquerda), <strong>rechts</strong> (direita) e <strong>geradeaus</strong> (em frente). Para combinar horário: <strong>Treffen wir uns um ...?</strong>",
-        sentences: [
-          { id: "s41", pt: "Vire à direita e siga em frente.", de: "Gehen Sie rechts und geradeaus.", html: "<strong>Gehen</strong> Sie rechts und geradeaus.", tip: "Formal com 'Sie'. 'rechts' = direita.", words: ["Gehen", "Sie", "rechts", "und", "geradeaus."], hasArticle: false },
-          { id: "s42", pt: "Vamos nos encontrar às cinco?", de: "Treffen wir uns um fünf Uhr?", html: "<strong>Treffen</strong> wir uns um fünf <span class='g-die'>Uhr</span>?", tip: "Ótima frase para marcar um encontro.", words: ["Treffen", "wir", "uns", "um", "fünf", "Uhr?"], hasArticle: true },
-          { id: "s43", pt: "Hoje o tempo está ótimo.", de: "Heute ist das Wetter super.", html: "Heute <strong>ist</strong> <span class='g-das'>das Wetter</span> super.", tip: "Neutro (das Wetter). 'W' com som de 'V'.", words: ["Heute", "ist", "das", "Wetter", "super."], hasArticle: true },
-          { id: "s44", pt: "Está chovendo lá fora.", de: "Es regnet draußen.", html: "Es <strong>regnet</strong> draußen.", tip: "'ß' tem som de 'ss'.", words: ["Es", "regnet", "draußen."], hasArticle: false },
-          { id: "s45", pt: "Eu não sei o caminho.", de: "Ich weiß den Weg nicht.", html: "Ich <strong>weiß</strong> <span class='g-der'>den Weg</span> nicht.", tip: "'der Weg' muda para 'den Weg' no acusativo.", words: ["Ich", "weiß", "den", "Weg", "nicht."], hasArticle: true }
+          { id: "s7", de: "Wann fährt der nächste Zug?", pt: "Quando sai o próximo trem?", tip: "der Zug é masculino." },
+          { id: "s8", de: "Ich habe heute um zehn Uhr einen Termin.", pt: "Hoje eu tenho um compromisso às dez horas.", tip: "um + hora exata." },
+          { id: "s9", de: "Entschuldigung, ich bin zu spät.", pt: "Desculpe, estou atrasado(a).", tip: "zu spät = tarde demais / atrasado." }
         ]
       }
     ];
 
-    // =========================================================================
-    // 2. ESTADO & PERSISTÊNCIA (LocalStorage)
-    // =========================================================================
-    const STORAGE_KEY = "deutsch_2x20_state_v6";
+    const ARTICLE_ITEMS = [
+      { noun: "Tisch", article: "der", sentence: "___ Tisch steht in der Küche.", pt: "A mesa fica na cozinha.", tip: "Substantivos masculinos usam 'der' no nominativo." },
+      { noun: "Lampe", article: "die", sentence: "___ Lampe ist sehr hell.", pt: "A lâmpada é bem clara.", tip: "Muitos substantivos terminados em -e são femininos (die)." },
+      { noun: "Buch", article: "das", sentence: "___ Buch liegt auf dem Tisch.", pt: "O livro está sobre a mesa.", tip: "Buch é neutro no alemão (das Buch)." },
+      { noun: "Fahrkarte", article: "die", sentence: "___ Fahrkarte kostet drei Euro.", pt: "A passagem custa três euros.", tip: "Fahrkarte é composto com 'die Karte'." },
+      { noun: "Auto", article: "das", sentence: "___ Auto wartet vor der Tür.", pt: "O carro espera na frente da porta.", tip: "Auto é neutro (das Auto)." }
+    ];
 
-    function loadState() {
-      const fallback = {
-        activeWeek: 1,
-        activeUnitId: "u1",
-        voiceGender: "female",
-        theme: "light",
-        streak: 0,
-        lastStudyDate: null,
-        srs: {},
-        customSentences: [],
-        notes: []
-      };
+    let currentWeek = UNITS[0].week;
+    let currentArticleIndex = 0;
+    let articleHits = 0;
+    let voiceGender = localStorage.getItem(STORAGE_KEYS.voice) || "female";
+
+    function loadProgress() {
       try {
-        const raw =
-          localStorage.getItem(STORAGE_KEY) ||
-          localStorage.getItem("deutsch_2x20_state_v4") ||
-          localStorage.getItem("deutsch_2x20_state_v1");
-        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function applyTheme() {
-      const isDark = state.theme === "dark";
-      document.body.classList.toggle("dark", isDark);
-      const btn = document.getElementById("themeBtn");
-      if (btn) btn.textContent = isDark ? "☀️" : "🌙";
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
-    }
-
-    function getAllSentences() {
-      const defaults = DEFAULT_UNITS.flatMap(u => u.sentences.map(s => ({ ...s, unitId: u.id, isCustom: false })));
-      const customs = (state.customSentences || []).map(s => ({ ...s, unitId: "custom", isCustom: true }));
-      return [...defaults, ...customs];
-    }
-
-    function markStudiedToday() {
-      const today = new Date().toISOString().slice(0, 10);
-      if (state.lastStudyDate === today) return;
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-      state.streak = (state.lastStudyDate === yesterday) ? state.streak + 1 : 1;
-      state.lastStudyDate = today;
-      saveState();
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    function insertChar(inputId, ch) {
-      const el = document.getElementById(inputId);
-      if (!el) return;
-      const start = el.selectionStart || el.value.length;
-      const end = el.selectionEnd || el.value.length;
-      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
-      el.focus();
-      el.selectionStart = el.selectionEnd = start + ch.length;
-    }
-
-    // =========================================================================
-    // 3. ÁUDIO (Voz Masculina / Feminina + TTS + Fallback) & RECONHECIMENTO DE FALA
-    // =========================================================================
-    let availableVoices = [];
-    let fallbackAudioPlayer = new Audio();
-
-    const FEMALE_HINTS = ["anna","katja","vicki","marlene","helena","amalia","klara","lia","female","frau","weiblich","zira","siri"];
-    const MALE_HINTS = ["stefan","lukas","martin","hans","markus","daniel","jonas","leon","male","herr","mann","männlich","david","thomas"];
-
-    function updateVoiceButtonsUI() {
-      const gender = state.voiceGender === "male" ? "male" : "female";
-      const femBtn = document.getElementById("voiceBtnFemale");
-      const malBtn = document.getElementById("voiceBtnMale");
-      if (femBtn) femBtn.classList.toggle("active", gender === "female");
-      if (malBtn) malBtn.classList.toggle("active", gender === "male");
-    }
-
-    function setVoiceGender(gender) {
-      state.voiceGender = gender === "male" ? "male" : "female";
-      saveState();
-      updateVoiceButtonsUI();
-      showAudioMessage(state.voiceGender === "male" ? "Voz masculina selecionada" : "Voz feminina selecionada");
-    }
-
-    function loadVoices() {
-      if (!("speechSynthesis" in window)) return;
-      availableVoices = window.speechSynthesis.getVoices() || [];
-    }
-
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    function matchesGenderHints(voiceName, preferredGender) {
-      const lower = (voiceName || "").toLowerCase();
-      const hints = preferredGender === "male" ? MALE_HINTS : FEMALE_HINTS;
-      const oppositeHints = preferredGender === "male" ? FEMALE_HINTS : MALE_HINTS;
-      return {
-        hasPreferred: hints.some(h => lower.includes(h)),
-        hasOpposite: oppositeHints.some(h => lower.includes(h))
-      };
-    }
-
-    function getGermanVoice(preferredGender) {
-      if (!availableVoices || availableVoices.length === 0) loadVoices();
-      const gender = preferredGender || state.voiceGender || "female";
-      const deVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("de"));
-
-      if (deVoices.length > 0) {
-        for (const v of deVoices) {
-          if (matchesGenderHints(v.name, gender).hasPreferred) return { voice: v, matchedGender: true };
-        }
-        for (const v of deVoices) {
-          if (!matchesGenderHints(v.name, gender).hasOpposite) return { voice: v, matchedGender: false };
-        }
-        return { voice: deVoices[0], matchedGender: false };
-      }
-
-      for (const v of availableVoices) {
-        if (matchesGenderHints(v.name, gender).hasPreferred) return { voice: v, matchedGender: true };
-      }
-      return { voice: null, matchedGender: false };
-    }
-
-    function playFallbackAudio(text, rate = 1.0) {
-      try {
-        fallbackAudioPlayer.pause();
-        const cleanText = text.replace(/\.\.\./g, "").trim();
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=de&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
-        fallbackAudioPlayer = new Audio(url);
-        fallbackAudioPlayer.playbackRate = rate;
-        fallbackAudioPlayer.play().catch(() => {
-          showAudioMessage("Áudio indisponível offline sem voz 'de-DE' instalada. Use a dica de pronúncia.");
-        });
-      } catch {
-        showAudioMessage("Não foi possível reproduzir o áudio neste ambiente.");
-      }
-    }
-
-    function showAudioMessage(msg) {
-      const existing = document.getElementById("audioNoticeBanner");
-      if (existing) existing.remove();
-      const banner = document.createElement("div");
-      banner.id = "audioNoticeBanner";
-      banner.style.cssText = "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;font-size:0.84rem;z-index:99;max-width:92%;box-shadow:0 6px 20px rgba(0,0,0,0.28);";
-      banner.textContent = msg;
-      document.body.appendChild(banner);
-      setTimeout(() => banner.remove(), 4000);
-    }
-
-    function speakDE(text, rate = 1.0) {
-      const cleanText = String(text || "").replace(/\.\.\./g, "").trim();
-      if (!cleanText) return;
-      const gender = state.voiceGender === "male" ? "male" : "female";
-
-      if ("speechSynthesis" in window) {
-        const { voice: chosenVoice, matchedGender } = getGermanVoice(gender);
-        if (chosenVoice || availableVoices.length > 0) {
-          try {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = "de-DE";
-            utter.rate = rate;
-            if (chosenVoice) {
-              utter.voice = chosenVoice;
-              utter.pitch = matchedGender ? 1.0 : (gender === "male" ? 0.82 : 1.15);
-            } else {
-              utter.pitch = gender === "male" ? 0.82 : 1.15;
-            }
-            let started = false;
-            utter.onstart = () => { started = true; };
-            utter.onerror = () => { if (!started) playFallbackAudio(cleanText, rate); };
-            window.speechSynthesis.speak(utter);
-            if (!chosenVoice) {
-              setTimeout(() => {
-                if (!window.speechSynthesis.speaking && !started) playFallbackAudio(cleanText, rate);
-              }, 350);
-            }
-            return;
-          } catch {
-            playFallbackAudio(cleanText, rate);
-            return;
-          }
-        }
-      }
-      playFallbackAudio(cleanText, rate);
-    }
-
-    // Gravação de voz
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let lastRecordingUrl = null;
-
-    async function toggleRecord(btnId, statusId) {
-      const btn = document.getElementById(btnId);
-      const status = document.getElementById(statusId);
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = "Gravação não suportada neste navegador ou ambiente.";
-        return;
-      }
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        btn.textContent = "🎙️ Gravar minha voz";
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          if (lastRecordingUrl) URL.revokeObjectURL(lastRecordingUrl);
-          lastRecordingUrl = URL.createObjectURL(blob);
-          status.innerHTML = `Gravação concluída! <button class="btn btn-outline btn-sm" onclick="new Audio('${lastRecordingUrl}').play()">▶ Ouvir minha gravação</button>`;
-          stream.getTracks().forEach(t => t.stop());
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.progress)) || {
+          streak: 1,
+          mastered: [],
+          due: []
         };
-        mediaRecorder.start();
-        btn.textContent = "⏹ Parar gravação";
-        status.textContent = "Gravando... fale a frase em alemão!";
       } catch {
-        status.textContent = "Permissão de microfone negada. Pratique repetindo em voz alta.";
+        return { streak: 1, mastered: [], due: [] };
       }
     }
 
-    // Reconhecimento de fala (SpeechRecognition)
-    function normalizeText(str) {
-      return String(str || "")
-        .replace(/[.!?,;:]/g, "")
-        .replace(/\.\.\./g, "")
-        .trim()
-        .replace(/\s+/g, " ");
+    function saveProgress(data) {
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(data));
+      renderStats();
     }
 
-    function calcWordSimilarity(expected, actual) {
-      const expWords = normalizeText(expected).toLowerCase().split(" ").filter(Boolean);
-      const actWords = normalizeText(actual).toLowerCase().split(" ").filter(Boolean);
-      if (!expWords.length) return 0;
-      let matches = 0;
-      expWords.forEach(w => {
-        const idx = actWords.indexOf(w);
-        if (idx !== -1) {
-          matches++;
-          actWords.splice(idx, 1);
-        }
-      });
-      return Math.round((matches / expWords.length) * 100);
+    function renderStats() {
+      const p = loadProgress();
+      document.getElementById("statStreak").textContent = p.streak || 0;
+      document.getElementById("statMastered").textContent = (p.mastered || []).length;
+      document.getElementById("statDue").textContent = (p.due || []).length;
     }
 
-    function startSpeechCheck(expectedText, resultId) {
-      const out = document.getElementById(resultId);
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        out.innerHTML = "Reconhecimento de fala não disponível neste navegador (funciona melhor no Chrome/Edge). Use o botão de gravação.";
-        return;
-      }
-      const rec = new SpeechRecognition();
-      rec.lang = "de-DE";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      out.textContent = "🎙️ Ouvindo... fale a frase em alemão agora!";
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const pct = calcWordSimilarity(expectedText, transcript);
-        const cls = pct >= 80 ? "score-high" : pct >= 50 ? "score-mid" : "score-low";
-        out.innerHTML = `Você disse: "<strong>${transcript}</strong>" <span class="score-pill ${cls}">${pct}% de acerto</span>`;
-      };
-      rec.onerror = () => {
-        out.textContent = "Não consegui captar o áudio. Verifique o microfone e tente novamente.";
-      };
-      rec.start();
-    }
-
-    // Correção inteligente de texto (diff por palavra)
-    function buildDiffHTML(userInput, expectedText) {
-      const userClean = normalizeText(userInput);
-      const expClean = normalizeText(expectedText);
-      if (!userClean) return "";
-
-      const uWords = userClean.split(" ");
-      const eWords = expClean.split(" ");
-      let okCount = 0;
-
-      const rendered = eWords.map((ew, i) => {
-        const uw = uWords[i] || "";
-        if (!uw) return `<span class="diff-err">[faltou: ${ew}]</span>`;
-        if (uw === ew) {
-          okCount++;
-          return `<span class="diff-ok">${uw}</span>`;
-        }
-        if (uw.toLowerCase() === ew.toLowerCase()) {
-          okCount += 0.7;
-          return `<span class="diff-warn" title="Atenção à letra maiúscula/minúscula">${uw} (${ew})</span>`;
-        }
-        return `<span class="diff-err">${uw} → ${ew}</span>`;
-      }).join(" ");
-
-      const pct = Math.round((okCount / eWords.length) * 100);
-      const cls = pct >= 85 ? "score-high" : pct >= 50 ? "score-mid" : "score-low";
-      return `
-        <div class="diff-box">
-          <div style="margin-bottom:4px;"><strong>Sua tentativa:</strong> <span class="score-pill ${cls}">${pct}%</span></div>
-          <div>${rendered}</div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 4. CRONÔMETRO
-    // =========================================================================
-    let timerSeconds = 0;
-    let timerInterval = null;
-    let timerPaused = false;
-
-    function startTimer(minutes) {
-      clearInterval(timerInterval);
-      timerSeconds = minutes * 60;
-      timerPaused = false;
-      document.getElementById("timerPill").classList.add("active");
-      document.getElementById("timerToggleBtn").textContent = "⏸";
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        if (timerPaused) return;
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerUI();
-        } else {
-          clearInterval(timerInterval);
-          document.getElementById("timerDisplay").textContent = "Concluído!";
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      clearInterval(timerInterval);
-      document.getElementById("timerPill").classList.remove("active");
-    }
-
-    function toggleTimer() {
-      timerPaused = !timerPaused;
-      document.getElementById("timerToggleBtn").textContent = timerPaused ? "▶" : "⏸";
-    }
-
-    function updateTimerUI() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-      const s = String(timerSeconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-    }
-
-    // =========================================================================
-    // 5. NAVEGAÇÃO & TELA INICIAL
-    // =========================================================================
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(id).classList.add("active");
@@ -1342,632 +599,228 @@
     }
 
     function goHome() {
-      stopTimer();
-      renderHome();
+      renderWeekTabs();
+      renderUnits();
+      renderStats();
       showView("viewHome");
     }
 
-    function getDueSentences() {
-      const now = Date.now();
-      return getAllSentences().filter(s => {
-        const rec = state.srs[s.id];
-        return !rec || rec.due <= now;
+    function openTrack() {
+      showView("viewHome");
+      document.querySelector(".week-tabs")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderWeekTabs() {
+      const weeks = [...new Set(UNITS.map(u => u.week))];
+      const container = document.getElementById("weekTabs");
+      container.innerHTML = "";
+      weeks.forEach(w => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-tab" + (w === currentWeek ? " active" : "");
+        btn.textContent = w;
+        btn.onclick = () => {
+          currentWeek = w;
+          renderWeekTabs();
+          renderUnits();
+        };
+        container.appendChild(btn);
       });
     }
 
-    function getUnitProgress(unit) {
-      const total = unit.sentences.length;
-      if (total === 0) return 0;
-      const reviewed = unit.sentences.filter(s => state.srs[s.id] && state.srs[s.id].interval >= 1).length;
-      return Math.round((reviewed / total) * 100);
-    }
-
-    function renderHome() {
-      document.getElementById("statStreak").textContent = state.streak;
-      const mastered = Object.values(state.srs).filter(r => r.interval >= 3).length;
-      document.getElementById("statMastered").textContent = mastered;
-      document.getElementById("statDue").textContent = getDueSentences().length;
-
-      const cCount = (state.customSentences || []).length;
-      const nCount = (state.notes || []).length;
-      document.getElementById("customSummary").textContent =
-        `${cCount} frase(s) própria(s) • ${nCount} anotação(ões) no diário.`;
-
-      const weeks = [1, 2, 3, 4];
-      const labels = { 1: "Semana 1 (A0)", 2: "Semana 2 (A0→A1)", 3: "Semana 3 (A1)", 4: "Semana 4 (A1+)" };
-      const weekTabs = document.getElementById("weekTabs");
-      weekTabs.innerHTML = weeks.map(w => `
-        <button class="week-tab ${state.activeWeek === w ? "active" : ""}" onclick="setWeek(${w})">
-          ${labels[w]}
-        </button>
-      `).join("");
-
+    function renderUnits() {
+      const p = loadProgress();
       const list = document.getElementById("unitList");
       list.innerHTML = "";
-      DEFAULT_UNITS.filter(u => u.week === state.activeWeek).forEach(u => {
-        const pct = getUnitProgress(u);
+      UNITS.filter(u => u.week === currentWeek).forEach(unit => {
+        const total = unit.sentences.length;
+        const done = unit.sentences.filter(s => (p.mastered || []).includes(s.id)).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
         const div = document.createElement("div");
-        div.className = "unit-item" + (u.id === state.activeUnitId ? " active" : "");
-        div.onclick = () => {
-          state.activeUnitId = u.id;
-          saveState();
-          renderHome();
-        };
+        div.className = "unit-item";
+        div.onclick = () => openUnit(unit.id);
         div.innerHTML = `
           <div class="unit-top">
-            <div>
-              <strong>${u.title}</strong>
-              <div class="unit-meta">Nível ${u.level} • ${u.sentences.length} frases • ${pct}% concluído</div>
-            </div>
-            <span style="font-size:0.84rem; font-weight:600; color:${u.id === state.activeUnitId ? "var(--primary)" : "var(--muted)"};">
-              ${u.id === state.activeUnitId ? "✓ Ativa" : "Selecionar"}
-            </span>
+            <strong>${unit.title}</strong>
+            <span class="unit-meta">${done}/${total}</span>
           </div>
+          <div class="unit-meta">${unit.subtitle}</div>
           <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
         `;
         list.appendChild(div);
       });
     }
 
-    function setWeek(w) {
-      state.activeWeek = w;
-      const firstUnit = DEFAULT_UNITS.find(u => u.week === w);
-      if (firstUnit) state.activeUnitId = firstUnit.id;
-      saveState();
-      renderHome();
-    }
+    function openUnit(unitId) {
+      const unit = UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      const p = loadProgress();
 
-    // =========================================================================
-    // 6. SESSÃO DIA (Som, Micro-Padrão & Shadowing com Reconhecimento de Fala)
-    // =========================================================================
-    let dayStep = 1;
-    let shadowIndex = 0;
+      document.getElementById("unitBadge").textContent = unit.week;
+      document.getElementById("unitTitle").textContent = unit.title;
+      document.getElementById("unitSubtitle").textContent = unit.subtitle;
 
-    function startDaySession(minutes) {
-      dayStep = 1;
-      shadowIndex = 0;
-      markStudiedToday();
-      startTimer(minutes);
-      const unit = DEFAULT_UNITS.find(u => u.id === state.activeUnitId) || DEFAULT_UNITS[0];
-      document.getElementById("dayUnitLabel").textContent = unit.title;
-      renderDayStep(unit);
-      showView("viewDay");
-    }
-
-    function setDayStep(step) {
-      dayStep = step;
-      const unit = DEFAULT_UNITS.find(u => u.id === state.activeUnitId) || DEFAULT_UNITS[0];
-      renderDayStep(unit);
-    }
-
-    function selectShadowIndex(idx) {
-      shadowIndex = idx;
-      const unit = DEFAULT_UNITS.find(u => u.id === state.activeUnitId) || DEFAULT_UNITS[0];
-      renderDayStep(unit);
-    }
-
-    function renderDayStep(unit) {
-      [1, 2, 3].forEach(n => {
-        document.getElementById("dayPill" + n).classList.toggle("active", n === dayStep);
+      const box = document.getElementById("unitSentences");
+      box.innerHTML = "";
+      unit.sentences.forEach(s => {
+        const isMastered = (p.mastered || []).includes(s.id);
+        const card = document.createElement("div");
+        card.className = "sentence-card";
+        card.innerHTML = `
+          <div class="de-text">${s.de}</div>
+          <div class="pt-text">${s.pt}</div>
+          <div class="tip-text">${s.tip}</div>
+          <div class="audio-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakGerman('${s.de.replace(/'/g, "\\'")}')">🔊 Ouvir</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleMastered('${s.id}')">${isMastered ? "✓ Dominada" : "Marcar dominada"}</button>
+          </div>
+        `;
+        box.appendChild(card);
       });
 
-      const el = document.getElementById("dayContent");
+      showView("viewUnit");
+    }
 
-      if (dayStep === 1) {
-        el.innerHTML = `
-          <h2>1. Aquecimento Sonoro (5 min)</h2>
-          <p class="sub">Ouça cada frase em velocidade lenta (0.75x) e normal (1.0x). Foque apenas no ritmo e som.</p>
-          ${unit.sentences.map(s => `
-            <div class="sentence-card">
-              <div class="de-text">${s.html}</div>
-              <div class="tip-text">💡 ${s.tip}</div>
-              <div class="audio-row">
-                <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 0.75)">🐢 0.75x</button>
-                <button class="btn btn-primary btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 1.0)">🔊 1.0x</button>
-              </div>
-            </div>
-          `).join("")}
-          <button class="btn btn-primary btn-full" onclick="setDayStep(2)">Próximo: Micro-Padrão →</button>
-        `;
-      } else if (dayStep === 2) {
-        el.innerHTML = `
-          <h2>2. Micro-Padrão & Frases-Chave (10 min)</h2>
-          <div class="pattern-box">${unit.pattern}</div>
-          ${unit.sentences.map(s => `
-            <div class="sentence-card">
-              <div class="de-text">${s.html}</div>
-              <div class="pt-text">${s.pt}</div>
-              <div class="audio-row">
-                <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 0.75)">🐢 0.75x</button>
-                <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 1.0)">🔊 Ouvir</button>
-              </div>
-            </div>
-          `).join("")}
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-outline" onclick="setDayStep(1)">← Voltar</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="setDayStep(3)">Próximo: Shadowing →</button>
-          </div>
-        `;
+    function toggleMastered(sentenceId) {
+      const p = loadProgress();
+      p.mastered = p.mastered || [];
+      if (p.mastered.includes(sentenceId)) {
+        p.mastered = p.mastered.filter(id => id !== sentenceId);
       } else {
-        const sample = unit.sentences[shadowIndex] || unit.sentences[0];
-        el.innerHTML = `
-          <h2>3. Repetição Guiada / Shadowing (5 min)</h2>
-          <p class="sub">Escolha qualquer frase, ouça, grave sua voz ou teste o reconhecimento de pronúncia.</p>
-          <div class="shadow-selector">
-            ${unit.sentences.map((s, idx) => `
-              <button class="shadow-pill ${idx === shadowIndex ? "active" : ""}" onclick="selectShadowIndex(${idx})">
-                Frase ${idx + 1}
-              </button>
-            `).join("")}
-          </div>
-          <div class="sentence-card">
-            <div class="de-text">${sample.html}</div>
-            <div class="pt-text">${sample.pt}</div>
-            <div class="tip-text">💡 ${sample.tip}</div>
-            <div class="audio-row" style="margin-bottom:10px;">
-              <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(sample.de)}', 0.75)">🐢 0.75x</button>
-              <button class="btn btn-primary btn-sm" onclick="speakDE('${escapeAttr(sample.de)}', 1.0)">🔊 Ouvir original</button>
-              <button class="btn btn-outline btn-sm" id="recBtn" onclick="toggleRecord('recBtn', 'recStatus')">🎙️ Gravar voz</button>
-              <button class="btn btn-outline btn-sm" onclick="startSpeechCheck('${escapeAttr(sample.de)}', 'speechCheckResult')">🗣️ Avaliar pronúncia</button>
-            </div>
-            <div class="rec-status" id="recStatus">Dica: repita cada frase pelo menos 3 vezes em voz alta.</div>
-            <div class="rec-status" id="speechCheckResult" style="margin-top:6px;"></div>
-          </div>
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-outline" onclick="setDayStep(2)">← Voltar</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="goHome()">✓ Concluir Sessão Dia</button>
-          </div>
-        `;
+        p.mastered.push(sentenceId);
       }
+      saveProgress(p);
+      const currentTitle = document.getElementById("unitTitle").textContent;
+      const unit = UNITS.find(u => u.title === currentTitle);
+      if (unit) openUnit(unit.id);
     }
 
-    // =========================================================================
-    // 7. SESSÃO NOITE (SRS com Correção Inteligente, Teclado Alemão & Diário)
-    // =========================================================================
-    let nightStep = 1;
-    let nightMode = "normal";
-    let srsQueue = [];
-    let srsIndex = 0;
-    let srsRevealed = false;
-    let srsLastTyped = "";
-    let buildIndex = 0;
-    let selectedWords = [];
-
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
-
-    function startNightSession(minutes, mode = "normal") {
-      nightStep = 1;
-      nightMode = mode;
-      markStudiedToday();
-      startTimer(minutes);
-
-      const all = getAllSentences();
-      if (mode === "articles") {
-        document.getElementById("nightModeLabel").textContent = "Foco em Artigos (der / die / das)";
-        srsQueue = shuffle(all.filter(s => s.hasArticle)).slice(0, 8);
-      } else if (mode === "blitz") {
-        document.getElementById("nightModeLabel").textContent = "Desafio Relâmpago (Aleatório)";
-        srsQueue = shuffle(all).slice(0, 10);
-      } else {
-        document.getElementById("nightModeLabel").textContent =
-          minutes === 10 ? "Modo Rápido (10 min)" : "Consolidação & Produção (20 min)";
-        const due = getDueSentences();
-        srsQueue = due.length > 0 ? due.slice(0, 8) : shuffle(all).slice(0, 5);
+    function speakGerman(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "de-DE";
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("de"));
+      if (voices.length) {
+        const preferred = voices.find(v =>
+          voiceGender === "male"
+            ? /hans|stefan|markus|lukas|daniel|male/i.test(v.name)
+            : /anna|katja|marlene|helena|vicki|female/i.test(v.name)
+        );
+        utter.voice = preferred || voices[0];
       }
-
-      srsIndex = 0;
-      srsRevealed = false;
-      srsLastTyped = "";
-      buildIndex = 0;
-      renderNightStep();
-      showView("viewNight");
+      window.speechSynthesis.speak(utter);
     }
 
-    function setNightStep(step) {
-      nightStep = step;
-      selectedWords = [];
-      renderNightStep();
+    function setVoiceGender(gender) {
+      voiceGender = gender;
+      localStorage.setItem(STORAGE_KEYS.voice, gender);
+      document.getElementById("voiceBtnFemale").classList.toggle("active", gender === "female");
+      document.getElementById("voiceBtnMale").classList.toggle("active", gender === "male");
     }
 
-    function rateSRS(quality) {
-      const s = srsQueue[srsIndex];
-      const prev = state.srs[s.id] || { interval: 0, ease: 2.5, due: 0 };
-      let interval = prev.interval;
-      if (quality === 0) interval = 0;
-      else if (quality === 1) interval = Math.max(1, Math.round(interval * 1.2) || 1);
-      else if (quality === 2) interval = interval === 0 ? 1 : Math.round(interval * prev.ease);
-      else interval = interval === 0 ? 3 : Math.round(interval * prev.ease * 1.3);
-
-      const due = Date.now() + (interval === 0 ? 10 * 60 * 1000 : interval * 86400000);
-      state.srs[s.id] = { interval, ease: prev.ease, due };
-      saveState();
-
-      srsIndex++;
-      srsRevealed = false;
-      srsLastTyped = "";
-      if (srsIndex >= srsQueue.length) setNightStep(2);
-      else renderNightStep();
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
     }
 
-    function getBuildPool() {
-      const unit = DEFAULT_UNITS.find(u => u.id === state.activeUnitId) || DEFAULT_UNITS[0];
-      const customs = (state.customSentences || []).filter(s => s.words && s.words.length > 1);
-      if (nightMode === "articles") return getAllSentences().filter(s => s.hasArticle);
-      if (nightMode === "blitz") return shuffle(getAllSentences());
-      return [...unit.sentences, ...customs];
+    function openArticlesDrill() {
+      currentArticleIndex = Math.floor(Math.random() * ARTICLE_ITEMS.length);
+      renderArticleQuestion();
+      showView("viewArticles");
     }
 
-    function renderNightStep() {
-      document.getElementById("nightPill1").classList.toggle("active", nightStep === 1);
-      document.getElementById("nightPill2").classList.toggle("active", nightStep === 2);
-      const el = document.getElementById("nightContent");
-
-      if (nightStep === 1) {
-        if (!srsQueue.length) {
-          el.innerHTML = `<p class="sub">Nenhuma frase encontrada.</p><button class="btn btn-primary" onclick="goHome()">Voltar</button>`;
-          return;
-        }
-        const s = srsQueue[srsIndex];
-        const diffHtml = srsRevealed && srsLastTyped ? buildDiffHTML(srsLastTyped, s.de) : "";
-        el.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--muted);">
-            <span>Revisão Ativa (SRS) ${s.isCustom ? '<span class="badge">Minha frase</span>' : ''}</span>
-            <span>${srsIndex + 1} / ${srsQueue.length}</span>
-          </div>
-          <div class="srs-prompt">
-            <p class="sub" style="margin-bottom:6px;">Como se diz em alemão? (fale ou digite antes de revelar)</p>
-            <div class="pt-big">${s.pt}</div>
-            ${!srsRevealed ? `
-              <input type="text" id="srsInput" placeholder="Digite sua resposta em alemão (opcional)..." />
-              <div class="umlaut-bar">
-                <span class="umlaut-label">Inserir:</span>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'ä')">ä</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'ö')">ö</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'ü')">ü</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'ß')">ß</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'Ä')">Ä</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'Ö')">Ö</button>
-                <button type="button" class="umlaut-btn" onclick="insertChar('srsInput', 'Ü')">Ü</button>
-              </div>
-              <button class="btn btn-primary btn-full" onclick="revealSRS()">Revelar e corrigir</button>
-            ` : `
-              ${diffHtml}
-              <div class="srs-answer">
-                <div class="de-text">${s.html}</div>
-                <div class="tip-text">💡 ${s.tip}</div>
-                <div style="margin-bottom:10px;">
-                  <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 0.75)">🐢 0.75x</button>
-                  <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 1.0)">🔊 Ouvir pronúncia</button>
-                </div>
-                <p style="font-size:0.82rem; color:var(--muted);">Como foi lembrar desta frase?</p>
-                <div class="rate-row">
-                  <button class="btn-rate rate-again" onclick="rateSRS(0)">Errei<br><small>10 min</small></button>
-                  <button class="btn-rate rate-hard" onclick="rateSRS(1)">Difícil<br><small>1 dia</small></button>
-                  <button class="btn-rate rate-good" onclick="rateSRS(2)">Bom<br><small>Auto</small></button>
-                  <button class="btn-rate rate-easy" onclick="rateSRS(3)">Fácil<br><small>3+ dias</small></button>
-                </div>
-              </div>
-            `}
-          </div>
-          <div style="text-align:right; margin-top:8px;">
-            <button class="btn btn-outline btn-sm" onclick="setNightStep(2)">Pular para Montar Frases →</button>
-          </div>
-        `;
-      } else {
-        const pool = getBuildPool();
-        const s = pool[buildIndex % pool.length];
-        const shuffled = shuffle(s.words || s.de.split(" "));
-
-        el.innerHTML = `
-          <h2>2. Construção Guiada de Frases</h2>
-          <p class="sub">Clique nas palavras na ordem correta para formar a frase em alemão:</p>
-          <div class="pattern-box"><strong>Tradução:</strong> ${s.pt}</div>
-          <div class="word-target" id="wordTarget"></div>
-          <div class="word-bank" id="wordBank"></div>
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-primary" style="flex:1;" onclick="checkBuiltSentence('${escapeAttr(s.de)}', '${escapeAttr(s.tip || "")}')">Verificar ordem</button>
-            <button class="btn btn-outline" onclick="nextBuildSentence()">Próxima →</button>
-          </div>
-          <div class="feedback" id="buildFeedback"></div>
-
-          <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
-          <h3>Escrita livre (Diário do Dia)</h3>
-          <p class="sub">Escreva 1 ou 2 frases usando o que estudou hoje. Elas ficarão salvas no seu diário.</p>
-          <textarea id="freeWriteInput" rows="3" placeholder="Ex.: Hallo! Ich trinke einen Kaffee und lerne Deutsch."></textarea>
-          <div class="umlaut-bar">
-            <span class="umlaut-label">Inserir:</span>
-            <button type="button" class="umlaut-btn" onclick="insertChar('freeWriteInput', 'ä')">ä</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('freeWriteInput', 'ö')">ö</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('freeWriteInput', 'ü')">ü</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('freeWriteInput', 'ß')">ß</button>
-          </div>
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-outline" onclick="saveDailyNote()">💾 Salvar no Diário</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="goHome()">✓ Concluir Sessão Noite</button>
-          </div>
-        `;
-        window._currentShuffled = shuffled;
-        renderWordChips();
-      }
+    function renderArticleQuestion() {
+      const item = ARTICLE_ITEMS[currentArticleIndex];
+      document.getElementById("articleScoreLabel").textContent = `Acertos: ${articleHits}`;
+      document.getElementById("articleSentenceDe").textContent = item.sentence;
+      document.getElementById("articleSentencePt").textContent = item.pt;
+      document.getElementById("articleTip").textContent = `Substantivo base: ${item.noun}`;
+      const fb = document.getElementById("articleFeedback");
+      fb.className = "feedback";
+      fb.style.display = "none";
+      fb.textContent = "";
     }
 
-    function revealSRS() {
-      const inp = document.getElementById("srsInput");
-      srsLastTyped = inp ? inp.value.trim() : "";
-      srsRevealed = true;
-      renderNightStep();
-    }
-
-    function renderWordChips() {
-      const target = document.getElementById("wordTarget");
-      const bank = document.getElementById("wordBank");
-      if (!target || !bank) return;
-      target.innerHTML = selectedWords.length === 0
-        ? `<span style="color:var(--muted); font-size:0.86rem;">Toque nas palavras abaixo...</span>`
-        : selectedWords.map((w, idx) => `<span class="word-chip selected" onclick="removeWord(${idx})">${w}</span>`).join("");
-
-      const remaining = [...window._currentShuffled];
-      selectedWords.forEach(sw => {
-        const i = remaining.indexOf(sw);
-        if (i !== -1) remaining.splice(i, 1);
-      });
-      bank.innerHTML = remaining.map(w => `<span class="word-chip" onclick="addWord('${escapeAttr(w)}')">${w}</span>`).join("");
-    }
-
-    function addWord(w) { selectedWords.push(w); renderWordChips(); }
-    function removeWord(idx) { selectedWords.splice(idx, 1); renderWordChips(); }
-
-    function checkBuiltSentence(correctDe, tip) {
-      const built = selectedWords.join(" ").trim();
-      const fb = document.getElementById("buildFeedback");
-      if (built === correctDe) {
+    function answerArticle(chosen) {
+      const item = ARTICLE_ITEMS[currentArticleIndex];
+      const fb = document.getElementById("articleFeedback");
+      fb.style.display = "block";
+      if (chosen === item.article) {
+        articleHits += 1;
+        document.getElementById("articleScoreLabel").textContent = `Acertos: ${articleHits}`;
         fb.className = "feedback ok";
-        fb.innerHTML = `✅ Perfeito! <strong>${correctDe}</strong><br><small>${tip}</small>`;
-        speakDE(correctDe, 1.0);
+        fb.textContent = `Correto! '${item.article} ${item.noun}' — ${item.tip}`;
+        speakGerman(item.sentence.replace("___", item.article));
       } else {
         fb.className = "feedback err";
-        fb.innerHTML = `❌ Quase lá. Você montou: "<em>${built || "..."}</em>".<br>Ordem esperada: <strong>${correctDe}</strong><br><small>Dica: observe a posição do verbo (2ª posição) e maiúsculas nos substantivos.</small>`;
+        fb.textContent = `Quase! O artigo correto é '${item.article}' (${item.article} ${item.noun}). ${item.tip}`;
       }
     }
 
-    function nextBuildSentence() {
-      buildIndex++;
-      selectedWords = [];
-      renderNightStep();
+    function nextArticleQuestion() {
+      currentArticleIndex = (currentArticleIndex + 1) % ARTICLE_ITEMS.length;
+      renderArticleQuestion();
     }
 
-    function saveDailyNote() {
-      const input = document.getElementById("freeWriteInput");
-      const text = (input.value || "").trim();
-      if (!text) return;
-      const unit = DEFAULT_UNITS.find(u => u.id === state.activeUnitId) || DEFAULT_UNITS[0];
-      state.notes = state.notes || [];
-      state.notes.unshift({
-        id: "n_" + Date.now(),
-        date: new Date().toLocaleDateString("pt-BR"),
-        unitTitle: unit.title,
-        text
-      });
-      saveState();
-      input.value = "";
-      showAudioMessage("Anotação salva no seu Diário!");
-    }
-
-    // =========================================================================
-    // 8. MODO OUÇA & ESCREVA (Ditado Auditivo Puro)
-    // =========================================================================
-    let dictQueue = [];
-    let dictIndex = 0;
-    let dictRevealed = false;
-    let dictTyped = "";
-
-    function startDictationSession() {
-      dictQueue = shuffle(getAllSentences()).slice(0, 8);
-      dictIndex = 0;
-      dictRevealed = false;
-      dictTyped = "";
-      renderDictation();
-      showView("viewDictation");
-      setTimeout(() => {
-        if (dictQueue[0]) speakDE(dictQueue[0].de, 0.9);
-      }, 250);
-    }
-
-    function renderDictation() {
-      const el = document.getElementById("dictationContent");
-      const s = dictQueue[dictIndex];
-      if (!s) { goHome(); return; }
-
-      const diffHtml = dictRevealed ? buildDiffHTML(dictTyped, s.de) : "";
-      el.innerHTML = `
-        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
-          <span>Compreensão Auditiva (Ditado)</span>
-          <span>${dictIndex + 1} / ${dictQueue.length}</span>
-        </div>
-        <h2>Ouça e escreva em alemão</h2>
-        <p class="sub">Tente escrever exatamente o que você ouve, sem olhar o texto primeiro.</p>
-        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="speakDE('${escapeAttr(s.de)}', 1.0)">🔊 Ouvir (1.0x)</button>
-          <button class="btn btn-outline" onclick="speakDE('${escapeAttr(s.de)}', 0.72)">🐢 Ouvir devagar (0.72x)</button>
-        </div>
-        ${!dictRevealed ? `
-          <input type="text" id="dictInput" placeholder="Digite o que você ouviu em alemão..." />
-          <div class="umlaut-bar">
-            <span class="umlaut-label">Inserir:</span>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'ä')">ä</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'ö')">ö</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'ü')">ü</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'ß')">ß</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'Ä')">Ä</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'Ö')">Ö</button>
-            <button type="button" class="umlaut-btn" onclick="insertChar('dictInput', 'Ü')">Ü</button>
-          </div>
-          <button class="btn btn-primary btn-full" onclick="revealDictation()">Corrigir ditado</button>
-        ` : `
-          ${diffHtml}
-          <div class="sentence-card" style="margin-top:10px;">
-            <div class="de-text">${s.html}</div>
-            <div class="pt-text">${s.pt}</div>
-            <div class="tip-text">💡 ${s.tip}</div>
-          </div>
-          <button class="btn btn-primary btn-full" onclick="nextDictation()">Próxima frase →</button>
-        `}
-      `;
-    }
-
-    function revealDictation() {
-      const inp = document.getElementById("dictInput");
-      dictTyped = inp ? inp.value.trim() : "";
-      dictRevealed = true;
-      renderDictation();
-    }
-
-    function nextDictation() {
-      dictIndex++;
-      dictRevealed = false;
-      dictTyped = "";
-      if (dictIndex >= dictQueue.length) {
-        showAudioMessage("Ditado concluído! Ótimo treino de ouvido.");
-        goHome();
-      } else {
-        renderDictation();
-        speakDE(dictQueue[dictIndex].de, 0.9);
-      }
-    }
-
-    // =========================================================================
-    // 9. MINHAS FRASES, DIÁRIO & GUIA RÁPIDO
-    // =========================================================================
-    function openCustomView() { renderCustomList(); showView("viewCustom"); }
-    function openNotesView() { renderNotesList(); showView("viewNotes"); }
-    function openRefView() { showView("viewRef"); }
-
-    function addCustomSentence() {
-      const pt = document.getElementById("custPt").value.trim();
-      const de = document.getElementById("custDe").value.trim();
-      const tip = document.getElementById("custTip").value.trim() || "Frase personalizada adicionada por você.";
-      const gender = document.getElementById("custGender").value;
-      if (!pt || !de) { alert("Preencha a frase em português e em alemão."); return; }
-      const html = gender ? `<span class="g-${gender}">${de}</span>` : de;
-
-      state.customSentences = state.customSentences || [];
-      state.customSentences.push({
-        id: "c_" + Date.now(),
-        pt, de, html, tip,
-        words: de.split(/\s+/),
-        hasArticle: Boolean(gender),
-        gender
-      });
-      saveState();
-      document.getElementById("custPt").value = "";
-      document.getElementById("custDe").value = "";
-      document.getElementById("custTip").value = "";
-      document.getElementById("custGender").value = "";
-      renderCustomList();
-    }
-
-    function deleteCustomSentence(id) {
-      state.customSentences = (state.customSentences || []).filter(s => s.id !== id);
-      delete state.srs[id];
-      saveState();
-      renderCustomList();
-    }
-
-    function renderCustomList() {
-      const el = document.getElementById("customList");
-      const list = state.customSentences || [];
-      if (!list.length) {
-        el.innerHTML = `<p class="sub" style="margin-bottom:0;">Você ainda não adicionou nenhuma frase personalizada.</p>`;
-        return;
-      }
-      el.innerHTML = list.map(s => `
-        <div class="sentence-card">
-          <div class="de-text">${s.html}</div>
-          <div class="pt-text">${s.pt}</div>
-          <div class="tip-text">💡 ${s.tip}</div>
-          <div class="audio-row">
-            <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(s.de)}', 1.0)">🔊 Ouvir</button>
-            <button class="btn btn-danger-outline btn-sm" onclick="deleteCustomSentence('${s.id}')">Remover</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function deleteNote(id) {
-      state.notes = (state.notes || []).filter(n => n.id !== id);
-      saveState();
-      renderNotesList();
-    }
-
-    function renderNotesList() {
-      const el = document.getElementById("notesList");
-      const list = state.notes || [];
-      if (!list.length) {
-        el.innerHTML = `<p class="sub" style="margin-bottom:0;">Nenhuma anotação salva ainda. Escreva frases na Sessão Noite!</p>`;
-        return;
-      }
-      el.innerHTML = list.map(n => `
-        <div class="note-item">
-          <div class="note-meta">
-            <span><strong>${n.date}</strong> • ${n.unitTitle}</span>
-            <button class="btn btn-outline btn-sm" onclick="deleteNote('${n.id}')">Excluir</button>
-          </div>
-          <div style="margin-bottom:8px;">${n.text}</div>
-          <button class="btn btn-outline btn-sm" onclick="speakDE('${escapeAttr(n.text)}', 1.0)">🔊 Ouvir em alemão</button>
-        </div>
-      `).join("");
-    }
-
-    // =========================================================================
-    // 10. EXPORTAR / IMPORTAR / ZERAR PROGRESSO
-    // =========================================================================
-    function exportProgress() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    function exportProgressJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        progress: loadProgress(),
+        voice: voiceGender,
+        theme: document.body.classList.contains("dark") ? "dark" : "light"
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "deutsch-2x20-progresso.json";
+      a.download = "deutsch-2x20-backup.json";
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importProgress(event) {
-      const file = event.target.files && event.target.files[0];
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (typeof parsed !== "object" || parsed === null) throw new Error("inválido");
-          state = { ...loadState(), ...parsed };
-          saveState();
-          applyTheme();
-          updateVoiceButtonsUI();
-          renderHome();
-          showAudioMessage("Progresso importado com sucesso!");
+          const parsed = JSON.parse(reader.result);
+          if (parsed.progress) saveProgress(parsed.progress);
+          if (parsed.voice) setVoiceGender(parsed.voice);
+          if (parsed.theme === "dark") {
+            document.body.classList.add("dark");
+            localStorage.setItem(STORAGE_KEYS.theme, "dark");
+            document.getElementById("themeBtn").textContent = "☀️";
+          }
+          goHome();
         } catch {
-          alert("Arquivo JSON inválido. Selecione um backup exportado pelo Deutsch 2×20.");
+          alert("Arquivo JSON inválido.");
         }
       };
       reader.readAsText(file);
-      event.target.value = "";
     }
 
-    function resetProgress() {
-      if (!confirm("Deseja realmente zerar todo o seu progresso, frases próprias e diário?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = loadState();
-      applyTheme();
-      updateVoiceButtonsUI();
-      renderHome();
+    function resetLocalProgress() {
+      if (!confirm("Deseja limpar o progresso salvo neste navegador?")) return;
+      localStorage.removeItem(STORAGE_KEYS.progress);
+      articleHits = 0;
+      goHome();
     }
 
-    // Inicializa
-    applyTheme();
-    updateVoiceButtonsUI();
-    renderHome();
+    (function init() {
+      if (localStorage.getItem(STORAGE_KEYS.theme) === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+      setVoiceGender(voiceGender);
+      renderWeekTabs();
+      renderUnits();
+      renderStats();
+    })();
   </script>
 </body>
 </html>
