@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Deutsch 2x20" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='12' y='15' width='40' height='11' rx='3' fill='%23111827'/%3E%3Crect x='12' y='27' width='40' height='11' rx='3' fill='%23dc2626'/%3E%3Crect x='12' y='39' width='40' height='11' rx='3' fill='%23facc15'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='12' y='16' width='40' height='10' fill='%23111827'/%3E%3Crect x='12' y='27' width='40' height='10' fill='%23dc2626'/%3E%3Crect x='12' y='38' width='40' height='10' fill='%23facc15'/%3E%3C/svg%3E" />
   <title>Deutsch 2x20 — Seu Sistema de Alemão (v7)</title>
   <style>
     :root {
@@ -20,6 +19,7 @@
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --night: #0f172a;
+      --night-accent: #6366f1;
       --success: #15803d;
       --warn: #b45309;
       --danger: #b91c1c;
@@ -52,7 +52,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -138,33 +138,12 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 32px;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.22); }
 
-    .timer-pill {
-      background: rgba(255,255,255,0.14);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: 0.86rem;
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-    .timer-pill.active { display: inline-flex; }
-    .timer-pill button {
-      background: transparent;
-      border: none;
-      color: #fff;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
     main {
       max-width: 820px;
-      margin: 22px auto;
+      margin: 20px auto;
       padding: 0 16px;
     }
 
@@ -172,7 +151,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
@@ -183,47 +162,39 @@
       text-align: center;
       box-shadow: var(--shadow);
     }
-    .stat-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
 
-    h2 { font-size: 1.24rem; margin-bottom: 8px; }
+    h2 { font-size: 1.22rem; margin-bottom: 6px; }
     h3 { font-size: 1.04rem; margin-bottom: 8px; }
-    p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    p.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
 
     .session-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 14px;
     }
+
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
-    @media (max-width: 700px) {
+
+    @media (max-width: 680px) {
       .session-grid { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 440px) {
       .quick-grid { grid-template-columns: 1fr; }
     }
 
@@ -231,13 +202,11 @@
       text-align: left;
       border: none;
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       cursor: pointer;
       color: #fff;
-      transition: transform 0.12s ease;
       box-shadow: var(--shadow);
     }
-    .session-btn:hover { transform: translateY(-2px); }
     .session-btn.day { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
     .session-btn.night { background: linear-gradient(135deg, #1e293b, #4f46e5); }
     .session-btn .tag {
@@ -250,8 +219,8 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .session-btn .title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
-    .session-btn .desc { font-size: 0.85rem; opacity: 0.92; }
+    .session-btn .title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .session-btn .desc { font-size: 0.84rem; opacity: 0.92; }
 
     .mini-card-btn {
       background: var(--card);
@@ -273,74 +242,326 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid transparent;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      min-height: 40px;
+      min-height: 42px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--soft-bg); }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; min-height: 36px; }
-    .btn-full { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; min-height: 36px; }
 
-    .g-der { color: var(--der); font-weight: 700; }
-    .g-die { color: var(--die); font-weight: 700; }
-    .g-das { color: var(--das); font-weight: 700; }
-
-    .week-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
-    .week-tab {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+    .article-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
     }
-    .week-tab.active { background: var(--night); color: #fff; border-color: var(--night); }
-
-    .unit-list { display: flex; flex-direction: column; gap: 10px; }
-    .unit-item {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
+    .art-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
       background: var(--card);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 46px;
     }
-    .unit-item.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.08); }
-    .unit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .unit-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 999px; margin-top: 8px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--success); border-radius: 999px; }
+    .art-btn.der { border-color: rgba(37, 99, 235, 0.45); color: var(--der); }
+    .art-btn.die { border-color: rgba(220, 38, 38, 0.45); color: var(--die); }
+    .art-btn.das { border-color: rgba(22, 163, 74, 0.45); color: var(--das); }
 
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .sentence-card {
+    .sentence-card, .dialog-box {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
-      background: var(--card);
+      background: var(--soft-bg);
     }
-    .de-text { font-size: 1.18rem; font-weight: 700; margin-bottom: 4px; }
-    .pt-text { font-size: 0.94rem; color: var(--muted); margin-bottom: 6px; }
-    .tip-text {
+    .de-text { font-size: 1.14rem; font-weight: 700; margin-bottom: 4px; }
+    .pt-text { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .dialog-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .dialog-line:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .speaker { font-size: 0.78rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+
+    .feedback {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .feedback.ok { display: block; background: rgba(22, 163, 74, 0.14); color: var(--success); border: 1px solid rgba(22, 163, 74, 0.3); }
+    .feedback.err { display: block; background: rgba(220, 38, 38, 0.12); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.3); }
+    body.dark .feedback.ok { color: #86efac; }
+    body.dark .feedback.err { color: #fca5a5; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .notice-box {
       font-size: 0.82rem;
       color: var(--muted);
       background: var(--soft-bg);
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
     }
-    .audio-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .footer-actions {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-actions button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      margin: 4px 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="showView('viewHome')">
+        <span class="flag-bar"><span></span><span></span><span></span></span>
+        <span>Deutsch 2×20</span>
+      </div>
+      <div class="header-controls">
+        <div class="voice-switch" title="Gênero da voz">
+          <button type="button" class="voice-btn active" id="voiceFemale" onclick="setVoice('female')">♀ Fem</button>
+          <button type="button" class="voice-btn" id="voiceMale" onclick="setVoice('male')">♂ Masc</button>
+        </div>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" title="Modo escuro/claro">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TELA INICIAL -->
+    <section id="viewHome" class="view active">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="statStreak">1</div>
+          <div class="stat-label">Dias seguidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statArticles">0</div>
+          <div class="stat-label">Artigos certos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statDialogs">0</div>
+          <div class="stat-label">Diálogos ouvidos</div>
+        </div>
+      </div>
+
+      <div class="session-grid">
+        <button type="button" class="session-btn day" onclick="openArticles()">
+          <span class="tag">Treino rápido • A0–A1+</span>
+          <div class="title">Artigos: der / die / das</div>
+          <div class="desc">Pratique gênero gramatical com contexto e áudio em alemão.</div>
+        </button>
+
+        <button type="button" class="session-btn night" onclick="openDialogs()">
+          <span class="tag">Situacional • A1+</span>
+          <div class="title">Novas Semanas & Diálogos</div>
+          <div class="desc">Conversas práticas do cotidiano: padaria, estação, consulta e trabalho.</div>
+        </button>
+      </div>
+
+      <div class="quick-grid">
+        <button type="button" class="mini-card-btn" onclick="openPhrases()">
+          <strong>🗣️ Frases-chave A1+</strong>
+          <span>Expressões prontas com áudio.</span>
+        </button>
+        <button type="button" class="mini-card-btn" onclick="exportProgress()">
+          <strong>💾 Exportar JSON</strong>
+          <span>Salve seu backup local.</span>
+        </button>
+        <button type="button" class="mini-card-btn" onclick="document.getElementById('importFile').click()">
+          <strong>📥 Importar JSON</strong>
+          <span>Restaure um backup salvo.</span>
+        </button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)" />
+      </div>
+
+      <div class="notice-box">
+        <strong>Dica de uso:</strong> seu progresso fica salvo localmente neste navegador. Para instalar como aplicativo no celular, abra no navegador e toque em <strong>Adicionar à tela inicial</strong>. Faça backup em JSON antes de limpar dados do navegador ou trocar de aparelho.
+      </div>
+    </section>
+
+    <!-- TREINO RÁPIDO DE ARTIGOS -->
+    <section id="viewArticles" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h2>Treino Rápido de Artigos</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showView('viewHome')">← Voltar</button>
+        </div>
+        <p class="sub">Escolha o artigo correspondente ao substantivo em alemão:</p>
+
+        <div class="sentence-card">
+          <div class="de-text" id="artNoun">___ Tisch</div>
+          <div class="pt-text" id="artMeaning">a mesa / o substantivo</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="speakCurrentArticle()">🔊 Ouvir</button>
+        </div>
+
+        <div class="article-choices">
+          <button type="button" class="art-btn der" onclick="checkArticle('der')">der</button>
+          <button type="button" class="art-btn die" onclick="checkArticle('die')">die</button>
+          <button type="button" class="art-btn das" onclick="checkArticle('das')">das</button>
+        </div>
+
+        <div id="artFeedback" class="feedback"></div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" onclick="nextArticle()">Próxima palavra →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIÁLOGOS SITUACIONAIS A1+ -->
+    <section id="viewDialogs" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h2>Novas Semanas & Diálogos (A1+)</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showView('viewHome')">← Voltar</button>
+        </div>
+        <p class="sub">Selecione uma situação do dia a dia e ouça linha por linha:</p>
+
+        <div id="dialogSelectRow" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+        <div id="dialogContainer" class="dialog-box"></div>
+      </div>
+    </section>
+
+    <!-- FRASES A1+ -->
+    <section id="viewPhrases" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h2>Frases-chave A1+</h2>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showView('viewHome')">← Voltar</button>
+        </div>
+        <div id="phrasesList"></div>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <span>Deutsch 2×20 (v7 — código legível)</span>
+      <button type="button" onclick="resetLocalStats()">Zerar estatísticas locais</button>
+    </div>
+  </main>
+
+  <script>
+    // Preserva a chave de estado local para manter compatibilidade com backups/dados do usuário
+    const STORAGE_KEY = 'deutsch_2x20_v7_state';
+
+    // Substantivos para treino rápido de artigos (adicione mais itens aqui quando quiser)
+    const ARTICLE_ITEMS = [
+      { article: 'der', noun: 'Tisch', pt: 'a mesa (masculino)', example: 'Der Tisch ist neu.' },
+      { article: 'der', noun: 'Bahnhof', pt: 'a estação de trem (masculino)', example: 'Der Bahnhof ist nah.' },
+      { article: 'die', noun: 'Karte', pt: 'o cartão / o mapa (feminino)', example: 'Ich brauche die Karte.' },
+      { article: 'die', noun: 'Apotheke', pt: 'a farmácia (feminino)', example: 'Die Apotheke öffnet um acht.' },
+      { article: 'das', noun: 'Wasser', pt: 'a água (neutro)', example: 'Ein Glas Wasser, bitte.' },
+      { article: 'das', noun: 'Büro', pt: 'o escritório (neutro)', example: 'Das Büro ist im zweiten Stock.' }
+    ];
+
+    // Diálogos situacionais A1+ (adicione novas semanas/situações seguindo este formato)
+    const DIALOGS_A1_PLUS = [
+      {
+        title: 'Semana 5 • Na padaria',
+        lines: [
+          { speaker: 'Anna', de: 'Guten Morgen! Was darf es sein?', pt: 'Bom dia! O que vai ser?' },
+          { speaker: 'Lucas', de: 'Ich hätte gern zwei Brötchen und einen Kaffee.', pt: 'Eu gostaria de dois pãezinhos e um café.' },
+          { speaker: 'Anna', de: 'Gerne. Zum Hieressen oder zum Mitnehmen?', pt: 'Com prazer. Para comer aqui ou para viagem?' },
+          { speaker: 'Lucas', de: 'Zum Mitnehmen, bitte. Was kostet das zusammen?', pt: 'Para viagem, por favor. Quanto custa tudo junto?' }
+        ]
+      },
+      {
+        title: 'Semana 6 • Na estação e transporte',
+        lines: [
+          { speaker: 'Lucas', de: 'Entschuldigung, fährt dieser Zug zum Hauptbahnhof?', pt: 'Com licença, este trem vai para a estação central?' },
+          { speaker: 'Mitarbeiter', de: 'Ja, aber Sie müssen in Messe umsteigen.', pt: 'Sim, mas você precisa trocar de trem em Messe.' },
+          { speaker: 'Lucas', de: 'Wie lange dauert die Fahrt ungefähr?', pt: 'Quanto tempo dura a viagem aproximadamente?' },
+          { speaker: 'Mitarbeiter', de: 'Etwa zwanzig Minuten.', pt: 'Cerca de vinte minutos.' }
+        ]
+      },
+      {
+        title: 'Semana 7 • No trabalho e horários',
+        lines: [
+          { speaker: 'Clara', de: 'Hast du heute Nachmittag Zeit für das Projekt?', pt: 'Você tem tempo hoje à tarde para o projeto?' },
+          { speaker: 'Lucas', de: 'Um vierzehn Uhr bin ich frei. Passt das?', pt: 'Às quatorze horas estou livre. Serve assim?' },
+          { speaker: 'Clara', de: 'Super, dann sprechen wir um zwei.', pt: 'Ótimo, então falamos às duas.' }
+        ]
+      }
+    ];
+
+    const KEY_PHRASES_A1_PLUS = [
+      { de: 'Können Sie das bitte langsamer wiederholen?', pt: 'Você pode repetir isso mais devagar, por favor?' },
+      { de: 'Ich bin noch Anfänger, aber ich übe jeden Tag.', pt: 'Ainda sou iniciante, mas pratico todos os dias.' },
+      { de: 'Wo finde ich die nächste Bushaltestelle?', pt: 'Onde encontro o próximo ponto de ônibus?' },
+      { de: 'Das macht zusammen zwölf Euro.', pt: 'Isso dá doze euros no total.' }
+    ];
+
+    let state = {
+      streak: 1,
+      articlesCorrect: 0,
+      dialogsHeard: 0,
+      voice: 'female',
+      dark: false
+    };
+
+    let currentArticleIndex = 0;
+    let currentDialogIndex = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+      applyThemeAndVoice();
+      updateStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateStats();
+    }
+
+    function applyThemeAndVoice() {
+      document.body.classList.toggle('dark', Boolean(state.dark));
+      document.getElementById('voiceFemale').classList.toggle('active', state.voice === 'female');
+      document.getElementById('voiceMale').classList.toggle('active', state.voice === 'male');
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      applyThemeAndVoice();
+      saveState();
+    }
+
+    function setVoice(gender) {
+      state.voice = gender;
+      applyThemeAndVoice();
+      saveState();
+    }
+
+    function updateStats() {
+      document.getElementById('statStreak').textContent = state.streak;
+      document.getElementById('statArticles').textContent = state.articlesCorrect;
+      document.getElementById('statDialogs').textContent = state.dialogsHeard;
+  er; }
 
     .article-choices {
       display: grid;
